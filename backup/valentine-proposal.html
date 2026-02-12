@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-rose: #E6445E;
+            --soft-pink: #FFB5C5;
+            --blush: #FFF0F3;
+            --burgundy: #8B2635;
+            --gold: #D4AF37;
+            --cream: #FFF8F0;
+            --deep-purple: #4A1942;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, var(--deep-purple) 0%, var(--burgundy) 50%, var(--primary-rose) 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Animated gradient background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: linear-gradient(135deg, #1a0a14, #2d1b3d, #4a1942);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating hearts particles */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart-particle {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0;
+            animation: floatHeart 8s infinite ease-in-out;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Rose petals */
+        .petal {
+            position: absolute;
+            background: radial-gradient(ellipse at center, var(--primary-rose) 0%, var(--soft-pink) 100%);
+            border-radius: 100% 0 100% 0;
+            opacity: 0;
+            animation: fallPetal 12s infinite ease-in-out;
+        }
+
+        @keyframes fallPetal {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Sparkles */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--gold), 0 0 20px var(--gold);
+            animation: sparkleFloat 6s infinite ease-in-out;
+        }
+
+        @keyframes sparkleFloat {
+            0%, 100% {
+                transform: translate(0, 0) scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: translate(var(--tx), var(--ty)) scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Story section (parallax intro) */
+        .story-section {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 80px 20px;
+            opacity: 0;
+            animation: fadeInUp 1.5s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+        }
+
+        .story-section h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 900;
+            color: var(--cream);
+            margin-bottom: 30px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            letter-spacing: 2px;
+            line-height: 1.2;
+        }
+
+        .story-section p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--blush);
+            max-width: 700px;
+            margin: 0 auto 50px;
+            line-height: 1.8;
+            font-weight: 300;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Cat characters container */
+        .cats-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 60px;
+            margin: 60px 0;
+            animation: catsAppear 2s ease 0.5s forwards;
+            opacity: 0;
+        }
+
+        @keyframes catsAppear {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+        }
+
+        /* King Cat */
+        .king-cat {
+            position: relative;
+            animation: floatCat 3s ease-in-out infinite;
+        }
+
+        @keyframes floatCat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .cat-body {
+            width: 120px;
+            height: 140px;
+            background: linear-gradient(135deg, #FF6B9D 0%, #C44569 100%);
+            border-radius: 60px 60px 50px 50px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .king-cat .cat-body {
+            background: linear-gradient(135deg, #4A90E2 0%, #2E5D8F 100%);
+        }
+
+        .cat-ear {
+            width: 35px;
+            height: 45px;
+            background: inherit;
+            border-radius: 80% 20% 0 0;
+            position: absolute;
+            top: -20px;
+        }
+
+        .cat-ear.left {
+            left: 15px;
+            transform: rotate(-20deg);
+        }
+
+        .cat-ear.right {
+            right: 15px;
+            transform: rotate(20deg);
+        }
+
+        .cat-ear-inner {
+            width: 20px;
+            height: 25px;
+            background: var(--soft-pink);
+            border-radius: 80% 20% 0 0;
+            position: absolute;
+            top: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .cat-face {
+            position: relative;
+            padding-top: 35px;
+        }
+
+        .cat-eyes {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 15px;
+        }
+
+        .cat-eye {
+            width: 12px;
+            height: 12px;
+            background: white;
+            border-radius: 50%;
+            position: relative;
+            animation: blink 4s infinite;
+        }
+
+        @keyframes blink {
+            0%, 48%, 52%, 100% {
+                transform: scaleY(1);
+            }
+            50% {
+                transform: scaleY(0.1);
+            }
+        }
+
+        .cat-eye::after {
+            content: '';
+            width: 7px;
+            height: 7px;
+            background: #333;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .cat-nose {
+            width: 15px;
+            height: 12px;
+            background: #E6445E;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            margin: 0 auto 8px;
+        }
+
+        .cat-mouth {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .mouth-line {
+            width: 15px;
+            height: 2px;
+            background: #333;
+            border-radius: 0 0 10px 0;
+        }
+
+        .mouth-line.right {
+            transform: scaleX(-1);
+        }
+
+        .cat-whiskers {
+            position: absolute;
+            width: 100%;
+            top: 55px;
+        }
+
+        .whisker {
+            width: 40px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.6);
+            position: absolute;
+            border-radius: 2px;
+        }
+
+        .whisker.left-1 {
+            left: -35px;
+            top: 0;
+            transform: rotate(-10deg);
+        }
+
+        .whisker.left-2 {
+            left: -35px;
+            top: 8px;
+            transform: rotate(-5deg);
+        }
+
+        .whisker.right-1 {
+            right: -35px;
+            top: 0;
+            transform: rotate(10deg);
+        }
+
+        .whisker.right-2 {
+            right: -35px;
+            top: 8px;
+            transform: rotate(5deg);
+        }
+
+        /* Crown */
+        .crown {
+            position: absolute;
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 35px;
+        }
+
+        .crown-base {
+            width: 100%;
+            height: 15px;
+            background: linear-gradient(135deg, var(--gold) 0%, #FFD700 100%);
+            border-radius: 10px 10px 0 0;
+            position: absolute;
+            bottom: 0;
+            box-shadow: 0 2px 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .crown-points {
+            display: flex;
+            justify-content: space-around;
+            position: absolute;
+            width: 100%;
+            bottom: 15px;
+        }
+
+        .crown-point {
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 20px solid var(--gold);
+            position: relative;
+        }
+
+        .crown-point::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #E6445E;
+            border-radius: 50%;
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px rgba(230, 68, 94, 0.8);
+        }
+
+        /* Queen Cat */
+        .queen-cat {
+            position: relative;
+            animation: floatCat 3s ease-in-out infinite 0.5s;
+        }
+
+        /* Proposal card */
+        .proposal-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 40px;
+            padding: 60px 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.4),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            animation: cardAppear 1s ease 1s forwards;
+            opacity: 0;
+            transform: scale(0.9);
+        }
+
+        @keyframes cardAppear {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .proposal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                left: -100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+
+        .proposal-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--primary-rose);
+            margin-bottom: 25px;
+            font-weight: 900;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(230, 68, 94, 0.2);
+        }
+
+        .proposal-card .message {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            color: var(--burgundy);
+            text-align: center;
+            margin-bottom: 40px;
+            line-height: 1.8;
+            font-weight: 400;
+        }
+
+        .proposal-card .date {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Playful message */
+        .playful-message {
+            text-align: center;
+            margin: 25px 0;
+            min-height: 30px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--burgundy);
+            font-style: italic;
+            animation: messagePopIn 0.5s ease;
+        }
+
+        @keyframes messagePopIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Buttons container */
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            min-height: 80px;
+        }
+
+        button {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, var(--primary-rose) 0%, var(--burgundy) 100%);
+            color: white;
+            padding: 22px 50px;
+            font-size: 1.2rem;
+            box-shadow: 0 15px 40px rgba(230, 68, 94, 0.4),
+                        0 5px 15px rgba(0, 0, 0, 0.2);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 15px 40px rgba(230, 68, 94, 0.4),
+                            0 5px 15px rgba(0, 0, 0, 0.2),
+                            0 0 0 0 rgba(230, 68, 94, 0.7);
+            }
+            50% {
+                box-shadow: 0 15px 40px rgba(230, 68, 94, 0.4),
+                            0 5px 15px rgba(0, 0, 0, 0.2),
+                            0 0 0 20px rgba(230, 68, 94, 0);
+            }
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 20px 50px rgba(230, 68, 94, 0.6),
+                        0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .yes-btn:active {
+            transform: scale(1.05) translateY(-2px);
+        }
+
+        .no-btn {
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--burgundy);
+            padding: 18px 40px;
+            font-size: 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border: 2px solid rgba(230, 68, 94, 0.3);
+        }
+
+        .no-btn:hover {
+            background: rgba(255, 240, 243, 1);
+            transform: scale(0.95);
+        }
+
+        /* Celebration screen */
+        .celebration {
+            display: none;
+            text-align: center;
+            animation: celebrationAppear 1s ease forwards;
+        }
+
+        @keyframes celebrationAppear {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) rotate(-10deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .celebration h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            color: var(--primary-rose);
+            margin-bottom: 30px;
+            font-weight: 900;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.1);
+            }
+            50% {
+                transform: scale(1);
+            }
+            75% {
+                transform: scale(1.05);
+            }
+        }
+
+        .celebration .heart-emoji {
+            font-size: clamp(4rem, 10vw, 8rem);
+            display: inline-block;
+            animation: heartSpin 2s ease-in-out infinite;
+            margin: 20px 0;
+        }
+
+        @keyframes heartSpin {
+            0%, 100% {
+                transform: rotate(0deg) scale(1);
+            }
+            25% {
+                transform: rotate(-10deg) scale(1.1);
+            }
+            50% {
+                transform: rotate(0deg) scale(1);
+            }
+            75% {
+                transform: rotate(10deg) scale(1.1);
+            }
+        }
+
+        .celebration p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--burgundy);
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .celebration .final-message {
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            color: var(--primary-rose);
+            font-style: italic;
+            margin-top: 30px;
+        }
+
+        /* Confetti */
+        .confetti-piece {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--gold);
+            top: -10px;
+            opacity: 0;
+            animation: confettiFall 3s ease-out forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(720deg);
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .cats-container {
+                gap: 30px;
+                transform: scale(0.8);
+            }
+
+            .proposal-card {
+                padding: 40px 25px;
+                border-radius: 30px;
+            }
+
+            .buttons-container {
+                gap: 15px;
+            }
+
+            .yes-btn {
+                padding: 18px 35px;
+                font-size: 1rem;
+            }
+
+            .no-btn {
+                padding: 15px 30px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Music toggle */
+        .music-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(230, 68, 94, 0.3);
+            border-radius: 50px;
+            padding: 12px 24px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            color: var(--burgundy);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .music-toggle:hover {
+            background: rgba(255, 240, 243, 1);
+            transform: scale(1.05);
+        }
+
+        .music-toggle::before {
+            content: '🎵';
+            margin-right: 8px;
+        }
+
+        /* Silhouettes background */
+        .silhouettes {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 300px;
+            z-index: 0;
+            opacity: 0.15;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300"><path d="M400,250 Q450,180 500,250 L480,300 L420,300 Z" fill="%23000"/><path d="M700,250 Q750,180 800,250 L780,300 L720,300 Z" fill="%23000"/><circle cx="465" cy="170" r="45" fill="%23000"/><circle cx="765" cy="170" r="45" fill="%23000"/><path d="M440,145 L445,125 L455,130 L450,145 Z" fill="%23D4AF37"/><path d="M740,145 L745,125 L755,130 L750,145 Z" fill="%23D4AF37"/></svg>') no-repeat center bottom;
+            background-size: contain;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated background -->
+    <div class="animated-bg"></div>
+
+    <!-- Silhouettes -->
+    <div class="silhouettes"></div>
+
+    <!-- Floating particles -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Music toggle -->
+    <div class="music-toggle" id="musicToggle">Music Off</div>
+
+    <!-- Main container -->
+    <div class="container">
+        <div class="story-section">
+            <!-- Story introduction -->
+            <h1>A Question From My Heart</h1>
+            <p>In a world full of ordinary moments, you make everything extraordinary. Every smile, every laugh, every second with you feels like magic.</p>
+
+            <!-- Cat characters -->
+            <div class="cats-container">
+                <!-- King Cat (Him) -->
+                <div class="king-cat">
+                    <div class="crown">
+                        <div class="crown-points">
+                            <div class="crown-point"></div>
+                            <div class="crown-point"></div>
+                            <div class="crown-point"></div>
+                        </div>
+                        <div class="crown-base"></div>
+                    </div>
+                    <div class="cat-body">
+                        <div class="cat-ear left">
+                            <div class="cat-ear-inner"></div>
+                        </div>
+                        <div class="cat-ear right">
+                            <div class="cat-ear-inner"></div>
+                        </div>
+                        <div class="cat-face">
+                            <div class="cat-eyes">
+                                <div class="cat-eye"></div>
+                                <div class="cat-eye"></div>
+                            </div>
+                            <div class="cat-nose"></div>
+                            <div class="cat-mouth">
+                                <div class="mouth-line left"></div>
+                                <div class="mouth-line right"></div>
+                            </div>
+                            <div class="cat-whiskers">
+                                <div class="whisker left-1"></div>
+                                <div class="whisker left-2"></div>
+                                <div class="whisker right-1"></div>
+                                <div class="whisker right-2"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Queen Cat (Her) -->
+                <div class="queen-cat">
+                    <div class="crown">
+                        <div class="crown-points">
+                            <div class="crown-point"></div>
+                            <div class="crown-point"></div>
+                            <div class="crown-point"></div>
+                        </div>
+                        <div class="crown-base"></div>
+                    </div>
+                    <div class="cat-body">
+                        <div class="cat-ear left">
+                            <div class="cat-ear-inner"></div>
+                        </div>
+                        <div class="cat-ear right">
+                            <div class="cat-ear-inner"></div>
+                        </div>
+                        <div class="cat-face">
+                            <div class="cat-eyes">
+                                <div class="cat-eye"></div>
+                                <div class="cat-eye"></div>
+                            </div>
+                            <div class="cat-nose"></div>
+                            <div class="cat-mouth">
+                                <div class="mouth-line left"></div>
+                                <div class="mouth-line right"></div>
+                            </div>
+                            <div class="cat-whiskers">
+                                <div class="whisker left-1"></div>
+                                <div class="whisker left-2"></div>
+                                <div class="whisker right-1"></div>
+                                <div class="whisker right-2"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proposal Card -->
+            <div class="proposal-card">
+                <div id="proposalContent">
+                    <h2>Will You Be My Valentine?</h2>
+                    <p class="message">You are the sparkle in my days and the warmth in my heart. I can't imagine celebrating this day of love with anyone but you.</p>
+                    <div class="date">February 14, 2026 💕</div>
+                    
+                    <div class="playful-message" id="playfulMessage"></div>
+                    
+                    <div class="buttons-container">
+                        <button class="yes-btn" id="yesBtn">
+                            <span style="position: relative; z-index: 1;">Yes! 💖</span>
+                        </button>
+                        <button class="no-btn" id="noBtn">
+                            <span style="position: relative; z-index: 1;">No</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Celebration content (hidden initially) -->
+                <div class="celebration" id="celebrationContent">
+                    <h2>You Made Me The Happiest! 💕</h2>
+                    <div class="heart-emoji">❤️</div>
+                    <p>I promise to make every day feel like Valentine's Day.</p>
+                    <p>To endless love, laughter, and unforgettable moments together.</p>
+                    <p class="final-message">Can't wait to celebrate with you on February 14th! 🌹✨</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background audio -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Playful messages array
+        const messages = [
+            "Are you sure? 🥺",
+            "Think about it... 💭",
+            "Don't break my heart 💔",
+            "Pretty please? 🙏",
+            "I made this whole website for you! 😊",
+            "Come on, you know you want to say yes 😉",
+            "One more chance? 🌹",
+            "I'll even buy you chocolate! 🍫",
+            "You're making this difficult 😅",
+            "My heart is melting... ❤️‍🔥",
+            "Final chance! 💫"
+        ];
+
+        let noClickCount = 0;
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const playfulMessage = document.getElementById('playfulMessage');
+        const proposalContent = document.getElementById('proposalContent');
+        const celebrationContent = document.getElementById('celebrationContent');
+        const musicToggle = document.getElementById('musicToggle');
+        const bgMusic = document.getElementById('bgMusic');
+        let musicPlaying = false;
+
+        // Create floating hearts
+        function createFloatingHearts() {
+            const container = document.getElementById('heartsContainer');
+            const hearts = ['💕', '💖', '💗', '💓', '💝', '❤️', '🌹'];
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-particle';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 8 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                container.appendChild(heart);
+            }
+
+            // Create rose petals
+            for (let i = 0; i < 15; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.width = (Math.random() * 15 + 10) + 'px';
+                petal.style.height = (Math.random() * 15 + 10) + 'px';
+                petal.style.animationDelay = Math.random() * 12 + 's';
+                petal.style.animationDuration = (Math.random() * 8 + 10) + 's';
+                container.appendChild(petal);
+            }
+
+            // Create sparkles
+            for (let i = 0; i < 30; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.setProperty('--tx', (Math.random() * 100 - 50) + 'px');
+                sparkle.style.setProperty('--ty', (Math.random() * 100 - 50) + 'px');
+                sparkle.style.animationDelay = Math.random() * 6 + 's';
+                container.appendChild(sparkle);
+            }
+        }
+
+        // No button click handler
+        noBtn.addEventListener('click', function() {
+            if (noClickCount < messages.length) {
+                // Show playful message
+                playfulMessage.textContent = messages[noClickCount];
+                
+                // Grow Yes button
+                const currentSize = 1.2 + (noClickCount * 0.15);
+                const currentPadding = 22 + (noClickCount * 4);
+                yesBtn.style.transform = `scale(${currentSize})`;
+                yesBtn.style.padding = `${currentPadding}px ${currentPadding * 2.2}px`;
+                
+                // Shrink No button
+                const noSize = 1 - (noClickCount * 0.12);
+                const noPadding = Math.max(10, 18 - (noClickCount * 2));
+                if (noSize > 0.2) {
+                    noBtn.style.transform = `scale(${noSize})`;
+                    noBtn.style.padding = `${noPadding}px ${noPadding * 2.2}px`;
+                }
+                
+                // Move No button randomly after 3 clicks
+                if (noClickCount >= 3) {
+                    const randomX = (Math.random() - 0.5) * 100;
+                    const randomY = (Math.random() - 0.5) * 50;
+                    noBtn.style.position = 'relative';
+                    noBtn.style.left = randomX + 'px';
+                    noBtn.style.top = randomY + 'px';
+                }
+                
+                noClickCount++;
+                
+                // Hide No button after max attempts
+                if (noClickCount >= messages.length) {
+                    setTimeout(() => {
+                        noBtn.style.opacity = '0';
+                        noBtn.style.pointerEvents = 'none';
+                        playfulMessage.textContent = "Only one option left... 💝";
+                    }, 500);
+                }
+            }
+        });
+
+        // Yes button click handler
+        yesBtn.addEventListener('click', function() {
+            // Hide proposal content
+            proposalContent.style.display = 'none';
+            
+            // Show celebration
+            celebrationContent.style.display = 'block';
+            
+            // Create confetti
+            createConfetti();
+            
+            // Play music if not playing
+            if (!musicPlaying) {
+                bgMusic.play().catch(e => console.log('Audio play failed:', e));
+                musicPlaying = true;
+                musicToggle.textContent = 'Music On';
+            }
+        });
+
+        // Confetti creation
+        function createConfetti() {
+            const colors = ['#E6445E', '#FFB5C5', '#D4AF37', '#FF6B9D', '#8B2635'];
+            
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti-piece';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 30);
+            }
+        }
+
+        // Music toggle
+        musicToggle.addEventListener('click', function() {
+            if (musicPlaying) {
+                bgMusic.pause();
+                musicToggle.textContent = 'Music Off';
+                musicPlaying = false;
+            } else {
+                bgMusic.play().catch(e => console.log('Audio play failed:', e));
+                musicToggle.textContent = 'Music On';
+                musicPlaying = true;
+            }
+        });
+
+        // Initialize
+        createFloatingHearts();
+    </script>
+</body>
+</html>
