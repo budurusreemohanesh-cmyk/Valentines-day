@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
+import { Heart } from 'lucide-react';
 
 const Celebration = () => {
   useEffect(() => {
@@ -35,25 +36,34 @@ const Celebration = () => {
     <motion.div
       initial={{ opacity: 0, scale: 0.8 }}
       animate={{ opacity: 1, scale: 1 }}
-      className="text-center z-50"
+      transition={{ duration: 0.8, ease: "backOut" }}
+      className="text-center z-50 px-4"
     >
-      <h2 className="text-4xl md:text-6xl font-serif font-black text-[#E6445E] mb-6 drop-shadow-lg animate-pulse">
-        You Made Me The Happiest! 💕
+      <h2 className="text-5xl md:text-7xl font-serif font-black mb-8 drop-shadow-[0_0_15px_rgba(230,68,94,0.5)] animate-pulse leading-tight">
+        <span className="bg-gradient-to-r from-[#FFB5C5] via-[#E6445E] to-[#FFB5C5] text-transparent bg-clip-text bg-[length:200%_auto] animate-gradient-shift">
+          My Heart Is<br />Officially Yours!
+        </span> 💖
       </h2>
       
       <motion.div
-        animate={{ scale: [1, 1.2, 1], rotate: [0, 10, -10, 0] }}
-        transition={{ repeat: Infinity, duration: 1.5 }}
-        className="text-8xl md:text-9xl mb-8 inline-block"
+        animate={{ 
+          scale: [1, 1.1, 1], 
+          rotate: [0, 5, -5, 0],
+          filter: ["drop-shadow(0 0 0px rgba(230,68,94,0))", "drop-shadow(0 0 20px rgba(230,68,94,0.5))", "drop-shadow(0 0 0px rgba(230,68,94,0))"]
+        }}
+        transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
+        className="mb-10 inline-block"
       >
-        ❤️
+        <Heart className="w-32 h-32 md:w-40 md:h-40 text-[#E6445E] fill-[#E6445E]" />
       </motion.div>
 
-      <div className="space-y-4 text-xl md:text-2xl font-serif text-[#8B2635]">
-        <p>I promise to make every day feel like Valentine's Day.</p>
-        <p>To endless love, laughter, and unforgettable moments together.</p>
-        <p className="mt-8 text-[#E6445E] italic font-bold">
-          Can't wait to celebrate with you on February 14th! 🌹✨
+      <div className="space-y-6 text-xl md:text-3xl font-serif text-white/90 drop-shadow-md max-w-2xl mx-auto leading-relaxed">
+        <p>I promise to make every moment count and every day feel like a celebration of us.</p>
+        <p className="font-light italic text-white/70 text-lg md:text-xl">
+          Here's to a lifetime of laughter, adventures, and endless love.
+        </p>
+        <p className="mt-10 text-[#FFD700] font-bold tracking-wide uppercase text-sm md:text-base border-t border-white/20 pt-8 inline-block px-12">
+          Let the countdown to February 14th begin! 🌹✨
         </p>
       </div>
     </motion.div>

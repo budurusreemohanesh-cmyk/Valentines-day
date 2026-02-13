@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Heart } from 'lucide-react';
 import AuroraBackground from './components/AuroraBackground';
-import Cat from './components/Cat';
 import ProposalCard from './components/ProposalCard';
 import Celebration from './components/Celebration';
 import MusicPlayer from './components/MusicPlayer';
@@ -37,13 +37,24 @@ function App() {
           )}
         </AnimatePresence>
 
-        {/* Cats Interaction */}
+        {/* Hearts Interaction */}
         <motion.div
-          layout
-          className="flex justify-center items-end gap-8 md:gap-16 mb-4 filter drop-shadow-[0_0_30px_rgba(230,68,94,0.2)]"
+           layout
+           className="flex justify-center items-center gap-8 md:gap-12 mb-8"
         >
-          <Cat type="king" />
-          <Cat type="queen" />
+          <motion.div
+            animate={{ scale: [1, 1.1, 1], rotate: [-5, 5, -5] }}
+            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          >
+             <Heart className="w-24 h-24 md:w-32 md:h-32 text-[#E6445E] fill-[#E6445E] drop-shadow-[0_0_15px_rgba(230,68,94,0.6)]" />
+          </motion.div>
+          
+          <motion.div
+             animate={{ scale: [1, 1.1, 1], rotate: [5, -5, 5] }}
+             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
+          >
+             <Heart className="w-24 h-24 md:w-32 md:h-32 text-[#FFB5C5] fill-[#FFB5C5] drop-shadow-[0_0_15px_rgba(255,181,197,0.6)]" />
+          </motion.div>
         </motion.div>
 
         {/* Main Card Area */}
